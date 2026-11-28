@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrightSmile Dental | Comprehensive Care & Easy Booking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dental: { 50: '#f0f9ff', 100: '#e0f2fe', 500: '#0ea5e9', 600: '#0284c7', 800: '#075985', 900: '#0c4a6e' },
+                        emergency: '#ef4444'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .high-contrast { background-color: #000 !important; color: #fff !important; }
+        .high-contrast .bg-white, .high-contrast .bg-dental-50, .high-contrast .bg-gray-50 { background-color: #111 !important; color: #fff !important; border-color: #fff !important; }
+        .high-contrast .text-dental-800, .high-contrast .text-gray-600, .high-contrast .text-gray-800 { color: #fff !important; }
+        .high-contrast button, .high-contrast input, .high-contrast select, .high-contrast textarea { border: 2px solid #fff !important; color: #fff !important; background: #000 !important; }
+        .step-active { @apply bg-dental-600 text-white; }
+        .step-completed { @apply bg-dental-800 text-white; }
+        .step-inactive { @apply bg-gray-200 text-gray-500; }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        .accordion-content.open { max-height: 1000px; }
+    </style>
+</head>
+<body class="bg-dental-50 text-gray-800 font-sans transition-all duration-300" id="mainBody">
+
+    <!-- Accessibility Toolbar -->
+    <div class="bg-gray-900 text-white text-xs py-1 px-4 flex justify-between items-center">
+        <div class="flex gap-4">
+            <span><i class="fas fa-wheelchair"></i> Wheelchair Accessible</span>
+            <span><i class="fas fa-language"></i> EN | ES | FR</span>
+        </div>
+        <div class="flex gap-2">
+            <button onclick="toggleFontSize()" class="hover:text-dental-500 px-2 font-bold">A+</button>
+            <button onclick="toggleContrast()" class="hover:text-dental-500 px-2 font-bold">High Contrast</button>
+        </div>
+    </div>
+
+    <!-- Emergency Banner -->
+    <div class="bg-emergency text-white text-center py-2 px-4 font-bold animate-pulse">
+        <i class="fas fa-exclamation-triangle mr-2"></i> Toothache or Broken Tooth? Call Now: (555) 123-4567 | After-Hours Emergency: (555) 987-6543
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i class="fas fa-tooth text-3xl text-dental-600"></i>
+                <span class="text-2xl font-bold text-dental-900">BrightSmile</span>
+            </div>
+            <div class="hidden md:flex gap-6 font-medium">
+                <a href="#pricing" class="hover:text-dental-600">Pricing</a>
+                <a href="#tech" class="hover:text-dental-600">Technology</a>
+                <a href="#new-patients" class="hover:text-dental-600">New Patients</a>
+                <a href="#treatments" class="hover:text-dental-600">Treatments</a>
+                <a href="#specialists" class="hover:text-dental-600">Specialists</a>
+            </div>
+            <div class="flex gap-3">
+                <a href="#portal" class="hidden md:block px-4 py-2 border border-dental-600 text-dental-600 rounded-lg hover:bg-dental-50">Patient Portal</a>
+                <button onclick="openBooking()" class="px-4 py-2 bg-dental-600 text-white rounded-lg hover:bg-dental-800 shadow-lg">Book Now</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-r from-dental-800 to-dental-600 text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Your Smile, Our Priority</h1>
+            <p class="text-xl mb-8 text-dental-100">Advanced dental care with a gentle touch. Free consultations available for new patients.</p>
+            <button onclick="openBooking()" class="px-8 py-4 bg-white text-dental-800 font-bold rounded-full text-lg hover:bg-dental-100 shadow-xl transition">
+                Schedule Your Visit
+            </button>
+        </div>
+    </header>
+
+    <!-- 1. Detailed Pricing & Payment -->
+    <section id="pricing" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4 text-dental-900">Transparent Pricing & Services</h2>
+            <p class="text-center text-gray-600 mb-10 max-w-2xl mx-auto">We believe in no hidden fees. Below are our starting prices for common procedures. Final costs may vary based on individual treatment plans. We offer 0% APR financing via CareCredit.</p>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- General Dentistry -->
+                <div class="bg-dental-50 p-6 rounded-xl border border-dental-100">
+                    <h3 class="text-xl font-bold text-dental-800 mb-4 border-b border-dental-200 pb-2"><i class="fas fa-stethoscope mr-2"></i>General Dentistry</h3>
+                    <ul class="space-y-3">
+                        <li class="flex justify-between items-center"><span>Comprehensive Exam & Cleaning</span> <span class="font-bold text-dental-600">$99 - $150</span></li>
+                        <li class="flex justify-between items-center text-sm text-gray-600"><span class="pl-6">• Digital X-Rays (Full Mouth)</span> <span>Included</span></li>
+                        <li class="flex justify-between items-center"><span>Tooth-Colored Fillings (per tooth)</span> <span class="font-bold text-dental-600">$150 - $300</span></li>
+                        <li class="flex justify-between items-center"><span>Fluoride Treatment</span> <span class="font-bold text-dental-600">$40 - $60</span></li>
+                    </ul>
+                </div>
+
+                <!-- Cosmetic Dentistry -->
+                <div class="bg-dental-50 p-6 rounded-xl border border-dental-100">
+                    <h3 class="text-xl font-bold text-dental-800 mb-4 border-b border-dental-200 pb-2"><i class="fas fa-magic mr-2"></i>Cosmetic Dentistry</h3>
+                    <ul class="space-y-3">
+                        <li class="flex justify-between items-center"><span>In-Office Professional Whitening</span> <span class="font-bold text-dental-600">$299 - $499</span></li>
+                        <li class="flex justify-between items-center"><span>Custom Take-Home Whitening Trays</span> <span class="font-bold text-dental-600">$199 - $250</span></li>
+                        <li class="flex justify-between items-center"><span>Porcelain Veneers (per tooth)</span> <span class="font-bold text-dental-600">$900 - $1,500</span></li>
+                        <li class="flex justify-between items-center"><span>Composite Bonding (per tooth)</span> <span class="font-bold text-dental-600">$200 - $400</span></li>
+                    </ul>
+                </div>
+
+                <!-- Restorative & Surgery -->
+                <div class="bg-dental-50 p-6 rounded-xl border border-dental-100">
+                    <h3 class="text-xl font-bold text-dental-800 mb-4 border-b border-dental-200 pb-2"><i class="fas fa-tooth mr-2"></i>Restorative & Surgery</h3>
+                    <ul class="space-y-3">
+                        <li class="flex justify-between items-center"><span>Dental Implants (implant + crown)</span> <span class="font-bold text-dental-600">$1,500 - $3,000</span></li>
+                        <li class="flex justify-between items-center"><span>All-Ceramic Crowns</span> <span class="font-bold text-dental-600">$800 - $1,200</span></li>
+                        <li class="flex justify-between items-center"><span>Wisdom Tooth Extraction (simple)</span> <span class="font-bold text-dental-600">$150 - $300</span></li>
+                        <li class="flex justify-between items-center"><span>Root Canal Therapy (molar)</span> <span class="font-bold text-dental-600">$800 - $1,200</span></li>
+                    </ul>
+                </div>
+
+                <!-- Orthodontics & Pediatric -->
+                <div class="bg-dental-50 p-6 rounded-xl border border-dental-100">
+                    <h3 class="text-xl font-bold text-dental-800 mb-4 border-b border-dental-200 pb-2"><i class="fas fa-child mr-2"></i>Orthodontics & Pediatric</h3>
+                    <ul class="space-y-3">
+                        <li class="flex justify-between items-center"><span>Orthodontic Consultation</span> <span class="font-bold text-green-600">FREE</span></li>
+                        <li class="flex justify-between items-center"><span>Clear Aligners (e.g., Invisalign)</span> <span class="font-bold text-dental-600">$3,000 - $5,500</span></li>
+                        <li class="flex justify-between items-center"><span>Traditional Braces (full treatment)</span> <span class="font-bold text-dental-600">$4,000 - $6,500</span></li>
+                        <li class="flex justify-between items-center"><span>Child Checkup & Sealants (per tooth)</span> <span class="font-bold text-dental-600">$85 - $130</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-dental-800 text-white p-6 rounded-xl text-center shadow-lg">
+                <p class="font-semibold text-lg"><i class="fas fa-shield-alt mr-2"></i> We accept most major insurance plans: Delta Dental, Cigna, Aetna, MetLife, and Blue Cross Blue Shield.</p>
+                <p class="mt-2 text-dental-100">No insurance? Ask about our in-house membership plan starting at $25/month. <span class="font-bold text-yellow-300">New patients always receive a FREE initial consultation!</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Technology & Safety -->
+    <section id="tech" class="py-16 bg-dental-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-10 text-dental-900">Advanced Technology & Safety</h2>
+            <div class="grid md:grid-cols-4 gap-6 text-center">
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <i class="fas fa-x-ray text-4xl text-dental-600 mb-3"></i>
+                    <h4 class="font-bold text-lg">Digital X-Rays</h4>
+                    <p class="text-sm text-gray-600 mt-2">90% less radiation than traditional film, with instant, high-definition results.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <i class="fas fa-cube text-4xl text-dental-600 mb-3"></i>
+                    <h4 class="font-bold text-lg">3D Intraoral Scanning</h4>
+                    <p class="text-sm text-gray-600 mt-2">Say goodbye to messy putty impressions. We use precise, comfortable digital scans.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <i class="fas fa-magic text-4xl text-dental-600 mb-3"></i>
+                    <h4 class="font-bold text-lg">Laser Dentistry</h4>
+                    <p class="text-sm text-gray-600 mt-2">Minimally invasive procedures for gum contouring and cavity detection, ensuring faster healing.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <i class="fas fa-pump-medical text-4xl text-dental-600 mb-3"></i>
+                    <h4 class="font-bold text-lg">Hospital-Grade Sterilization</h4>
+                    <p class="text-sm text-gray-600 mt-2">Strict adherence to ADA, CDC, and OSHA protocols. All instruments are autoclave sterilized.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. New Patient Info -->
+    <section id="new-patients" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-10 text-dental-900">Welcome New Patients</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-dental-800">What to Bring</h3>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-700 mb-6">
+                        <li>Valid Photo ID and current Insurance Card</li>
+                        <li>A complete list of current medications and allergies</li>
+                        <li>Previous dental X-rays or records (if available, to avoid duplicate radiation)</li>
+                    </ul>
+                    <h3 class="text-xl font-bold mb-4 text-dental-800">What to Expect at Your First Visit</h3>
+                    <p class="text-gray-700 leading-relaxed">Your first visit is all about getting to know you. It includes a friendly meet-and-greet, a comprehensive oral exam, digital 3D scanning, and a thorough discussion of your goals. We will provide a clear, personalized treatment plan with transparent pricing—no pressure, just clear answers.</p>
+                </div>
+                <div class="bg-dental-50 p-6 rounded-xl border border-dental-100">
+                    <h3 class="text-xl font-bold mb-4 text-dental-800">Save Time: Downloadable Forms</h3>
+                    <p class="text-sm text-gray-600 mb-4">Complete these at home before your visit to streamline your check-in process.</p>
+                    <div class="space-y-3">
+                        <a href="#" class="flex items-center p-3 bg-white border rounded-lg hover:shadow-md transition group">
+                            <i class="fas fa-file-pdf text-red-500 text-xl mr-3 group-hover:scale-110 transition"></i> 
+                            <div>
+                                <span class="block font-medium text-gray-800">Medical History Form</span>
+                                <span class="text-xs text-gray-500">PDF • 245 KB</span>
+                            </div>
+                        </a>
+                        <a href="#" class="flex items-center p-3 bg-white border rounded-lg hover:shadow-md transition group">
+                            <i class="fas fa-file-pdf text-red-500 text-xl mr-3 group-hover:scale-110 transition"></i> 
+                            <div>
+                                <span class="block font-medium text-gray-800">HIPAA Privacy Consent</span>
+                                <span class="text-xs text-gray-500">PDF • 120 KB</span>
+                            </div>
+                        </a>
+                        <a href="#" class="flex items-center p-3 bg-white border rounded-lg hover:shadow-md transition group">
+                            <i class="fas fa-file-pdf text-red-500 text-xl mr-3 group-hover:scale-110 transition"></i> 
+                            <div>
+                                <span class="block font-medium text-gray-800">Financial Policy & Insurance</span>
+                                <span class="text-xs text-gray-500">PDF • 180 KB</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Treatment Pages (Summary) -->
+    <section id="treatments" class="py-16 bg-dental-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-10 text-dental-900">Our Treatments</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-dental-500">
+                    <h3 class="text-xl font-bold text-dental-800">Dental Implants</h3>
+                    <p class="text-sm text-gray-600 mt-3"><strong>Process:</strong> Consultation → Surgical Placement → Osseointegration (3-6 mo) → Final Crown.</p>
+                    <p class="text-sm text-gray-600 mt-2"><strong>Recovery:</strong> 1-3 days of mild swelling. Most return to work the next day.</p>
+                    <button class="mt-4 text-dental-600 font-semibold hover:underline flex items-center">View Full Details & FAQs <i class="fas fa-arrow-right ml-1 text-xs"></i></button>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-dental-500">
+                    <h3 class="text-xl font-bold text-dental-800">Orthodontics & Aligners</h3>
+                    <p class="text-sm text-gray-600 mt-3"><strong>Process:</strong> 3D Scan → Custom ClinCheck Plan → Bi-weekly aligner changes or monthly brace adjustments.</p>
+                    <p class="text-sm text-gray-600 mt-2"><strong>Duration:</strong> 6 to 18 months on average, depending on complexity.</p>
+                    <button class="mt-4 text-dental-600 font-semibold hover:underline flex items-center">View Full Details & FAQs <i class="fas fa-arrow-right ml-1 text-xs"></i></button>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-dental-500">
+                    <h3 class="text-xl font-bold text-dental-800">Pediatric Dentistry</h3>
+                    <p class="text-sm text-gray-600 mt-3"><strong>Process:</strong> Gentle, tell-show-do exam, fluoride varnish application, and protective sealants.</p>
+                    <p class="text-sm text-gray-600 mt-2"><strong>Environment:</strong> Kid-friendly, gamified experience with a dedicated play area.</p>
+                    <button class="mt-4 text-dental-600 font-semibold hover:underline flex items-center">View Full Details & FAQs <i class="fas fa-arrow-right ml-1 text-xs"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Our Specialists -->
+    <section id="specialists" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4 text-dental-900">Meet Our Specialists</h2>
+            <p class="text-center text-gray-600 mb-10 max-w-2xl mx-auto">Click on a doctor's name to learn more about their background, expertise, and upcoming availability.</p>
+            
+            <div class="max-w-4xl mx-auto space-y-4">
+                <!-- Specialist 1 -->
+                <div class="border rounded-xl overflow-hidden shadow-sm bg-dental-50">
+                    <button onclick="toggleSpecialist('spec1')" class="w-full p-5 flex items-center justify-between text-left hover:bg-dental-100 transition">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 bg-dental-200 rounded-full flex items-center justify-center text-3xl">👨‍⚕️</div>
+                            <div>
+                                <h3 class="text-lg font-bold text-dental-900">Dr. Sarah Smith</h3>
+                                <p class="text-sm text-dental-600 font-medium">Lead Dentist & Implant Specialist</p>
+                            </div>
+                        </div>
+                        <i id="icon-spec1" class="fas fa-chevron-down text-dental-600 transition-transform duration-300"></i>
+                    </button>
+                    <div id="spec1" class="accordion-content bg-white">
+                        <div class="p-5 pt-0 text-gray-700 border-t border-dental-100 mt-2">
+                            <div class="mb-4 space-y-3">
+                                <div>
+                                    <h4 class="font-bold text-dental-800 mb-1">Role</h4>
+                                    <p class="text-gray-700">Dr. Smith leads our surgical and restorative teams, ensuring patients regain both function and confidence through compassionate, high-quality care.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dental-800 mb-1">Expertise</h4>
+                                    <p class="text-gray-700">Full-mouth rehabilitations and single-tooth implants, utilizing the latest in digital surgical planning.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dental-800 mb-1">Experience</h4>
+                                    <p class="text-gray-700">15 years in practice, DDS from Harvard School of Dental Medicine, Fellow of the International Congress of Oral Implantologists.</p>
+                                </div>
+                            </div>
+                            <div class="bg-green-50 p-3 rounded-lg border border-green-200">
+                                <p class="font-bold text-green-800 text-sm"><i class="far fa-clock mr-2"></i>Next Available Free Hours:</p>
+                                <p class="text-sm text-green-700">Monday & Wednesday: 9:00 AM – 12:00 PM | Friday: 2:00 PM – 4:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specialist 2 -->
+                <div class="border rounded-xl overflow-hidden shadow-sm bg-dental-50">
+                    <button onclick="toggleSpecialist('spec2')" class="w-full p-5 flex items-center justify-between text-left hover:bg-dental-100 transition">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 bg-dental-200 rounded-full flex items-center justify-center text-3xl">👩‍⚕️</div>
+                            <div>
+                                <h3 class="text-lg font-bold text-dental-900">Dr. Mark Johnson</h3>
+                                <p class="text-sm text-dental-600 font-medium">Endodontist & General Dentist</p>
+                            </div>
+                        </div>
+                        <i id="icon-spec2" class="fas fa-chevron-down text-dental-600 transition-transform duration-300"></i>
+                    </button>
+                    <div id="spec2" class="accordion-content bg-white">
+                        <div class="p-5 pt-0 text-gray-700 border-t border-dental-100 mt-2">
+                            <div class="mb-4 space-y-3">
+                                <div>
+                                    <h4 class="font-bold text-dental-800 mb-1">Role</h4>
+                                    <p class="text-gray-700">Our dedicated endodontist, focusing on pain-free, precise treatments to save teeth that other clinics might otherwise extract.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dental-800 mb-1">Expertise</h4>
+                                    <p class="text-gray-700">Advanced microscopic endodontics and laser-assisted root canal therapy.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dental-800 mb-1">Experience</h4>
+                                    <p class="text-gray-700">10 years specializing in endodontics, certified in advanced pain management techniques.</p>
+                                </div>
+                            </div>
+                            <div class="bg-green-50 p-3 rounded-lg border border-green-200">
+                                <p class="font-bold text-green-800 text-sm"><i class="far fa-clock mr-2"></i>Next Available Free Hours:</p>
+                                <p class="text-sm text-green-700">Tuesday & Thursday: 10:00 AM – 1:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specialist 3 -->
+                <div class="border rounded-xl overflow-hidden shadow-sm bg-dental-50">
+                    <button onclick="toggleSpecialist('spec3')" class="w-full p-5 flex items-center justify-between text-left hover:bg-dental-100 transition">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 bg-dental-200 rounded-full flex items-center justify-center text-3xl">👩‍⚕️</div>
+                            <div>
+                                <h3 class="text-lg font-bold text-dental-900">Dr. Emily Lee</h3>
+                                <p class="text-sm text-dental-600 font-medium">Cosmetic & Pediatric Dentist</p>
+                            </div>
+                        </div>
+                        <i id="icon-spec3" class="fas fa-chevron-down text-dental-600 transition-transform duration-300"></i>
+                    </button>
+                    <div id="spec3" class="accordion-content bg-white">
+                        <div class="p-5 pt-0 text-gray-700 border-t border-dental-100 mt-2">
+                            <div class="mb-4 space-y-3">
+                                <div>
+                                    <h4 class="font-bold text-dental-800 mb-1">Role</h4>
+                                    <p class="text-gray-700">Dr. Lee handles everything from toddler first checkups to adult smile makeovers, bringing a gentle and artistic approach to dentistry.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dental-800 mb-1">Expertise</h4>
+                                    <p class="text-gray-700">Pediatric behavior management, Invisalign, and aesthetic smile design (veneers and composite bonding).</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dental-800 mb-1">Experience</h4>
+                                    <p class="text-gray-700">8 years in pediatric and cosmetic dentistry, certified in child psychology and Invisalign.</p>
+                                </div>
+                            </div>
+                            <div class="bg-green-50 p-3 rounded-lg border border-green-200">
+                                <p class="font-bold text-green-800 text-sm"><i class="far fa-clock mr-2"></i>Next Available Free Hours:</p>
+                                <p class="text-sm text-green-700">Monday, Wednesday, Friday: 1:00 PM – 4:30 PM (Pediatric after-school slots)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specialist 4 -->
+                <div class="border rounded-xl overflow-hidden shadow-sm bg-dental-50">
+                    <button onclick="toggleSpecialist('spec4')" class="w-full p-5 flex items-center justify-between text-left hover:bg-dental-100 transition">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 bg-dental-200 rounded-full flex items-center justify-center text-3xl">👨‍⚕️</div>
+                            <div>
+                                <h3 class="text-lg font-bold text-dental-900">Dr. Raj Patel</h3>
+                                <p class="text-sm text-dental-600 font-medium">Orthodontic Specialist</p>
+                            </div>
+                        </div>
+                        <i id="icon-spec4" class="fas fa-chevron-down text-dental-600 transition-transform duration-300"></i>
+                    </button>
+                    <div id="spec4" class="accordion-content bg-white">
+                        <div class="p-5 pt-0 text-gray-700 border-t border-dental-100 mt-2">
+                            <div class="mb-4 space-y-3">
+                                <div>
+                                    <h4 class="font-bold text-dental-800 mb-1">Role</h4>
+                                    <p class="text-gray-700">Dr. Patel designs custom orthodontic treatment plans for teens and adults, guiding patients to perfectly aligned, healthy smiles.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dental-800 mb-1">Expertise</h4>
+                                    <p class="text-gray-700">Clear aligners, traditional braces, and early interceptive orthodontics for children.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dental-800 mb-1">Experience</h4>
+                                    <p class="text-gray-700">12 years as a board-certified orthodontist, recognized as a top 1% Invisalign Premier Provider.</p>
+                                </div>
+                            </div>
+                            <div class="bg-green-50 p-3 rounded-lg border border-green-200">
+                                <p class="font-bold text-green-800 text-sm"><i class="far fa-clock mr-2"></i>Next Available Free Hours:</p>
+                                <p class="text-sm text-green-700">Tuesday & Thursday: 8:00 AM – 11:00 AM | Saturday: 9:00 AM – 12:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Dental Health Insights (Formerly Blog) -->
+    <section id="blog" class="py-16 bg-dental-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-10 text-dental-900">Dental Health Insights</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <article class="bg-white border rounded-lg overflow-hidden hover:shadow-lg transition flex flex-col">
+                    <div class="h-40 bg-dental-100 flex items-center justify-center"><i class="fas fa-sun text-4xl text-dental-600"></i></div>
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h3 class="font-bold text-lg">Professional vs. At-Home Whitening</h3>
+                        <p class="text-sm text-gray-600 mt-2 flex-1">Why dentist-supervised whitening is safer, faster, and yields longer-lasting results than store-bought kits...</p>
+                        <button onclick="openArticle(1)" class="text-dental-600 text-sm font-semibold mt-3 inline-block hover:underline cursor-pointer text-left">Read Article →</button>
+                    </div>
+                </article>
+                <article class="bg-white border rounded-lg overflow-hidden hover:shadow-lg transition flex flex-col">
+                    <div class="h-40 bg-dental-100 flex items-center justify-center"><i class="fas fa-teeth text-4xl text-dental-600"></i></div>
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h3 class="font-bold text-lg">When Should My Child See an Orthodontist?</h3>
+                        <p class="text-sm text-gray-600 mt-2 flex-1">The American Association of Orthodontists recommends the first checkup by age 7 to catch issues early...</p>
+                        <button onclick="openArticle(2)" class="text-dental-600 text-sm font-semibold mt-3 inline-block hover:underline cursor-pointer text-left">Read Article →</button>
+                    </div>
+                </article>
+                <article class="bg-white border rounded-lg overflow-hidden hover:shadow-lg transition flex flex-col">
+                    <div class="h-40 bg-dental-100 flex items-center justify-center"><i class="fas fa-baby text-4xl text-dental-600"></i></div>
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h3 class="font-bold text-lg">5 Tips for Kids' Dental Care</h3>
+                        <p class="text-sm text-gray-600 mt-2 flex-1">Making brushing fun and establishing lifelong healthy habits early on, from our pediatric expert...</p>
+                        <button onclick="openArticle(3)" class="text-dental-600 text-sm font-semibold mt-3 inline-block hover:underline cursor-pointer text-left">Read Article →</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Legal & Trust Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12 text-sm">
+        <div class="container mx-auto px-4 grid md:grid-cols-4 gap-8">
+            <!-- Column 1 -->
+            <div>
+                <h4 class="text-white font-bold mb-4 text-lg">BrightSmile Dental</h4>
+                <p class="mb-2">123 Health Ave, Suite 100<br>Medical City, MC 12345</p>
+                <p class="mb-2"><i class="fas fa-phone mr-2"></i> (555) 123-4567</p>
+                <p><i class="fas fa-certificate mr-2"></i> License #: DEN-987654321</p>
+            </div>
+            <!-- Column 2 -->
+            <div>
+                <h4 class="text-white font-bold mb-4 text-lg">Patient Portal</h4>
+                <a href="#portal" class="block hover:text-white mb-2">Login / Register</a>
+                <a href="#" class="block hover:text-white mb-2">View Treatment Plans</a>
+                <a href="#" class="block hover:text-white mb-2">Appointment History</a>
+                <a href="#" class="block hover:text-white">Pay Bill Online</a>
+            </div>
+            <!-- Column 3 -->
+            <div>
+                <h4 class="text-white font-bold mb-4 text-lg">Legal & Trust</h4>
+                <a href="#" class="block hover:text-white mb-2">Privacy Policy</a>
+                <a href="#" class="block hover:text-white mb-2">Cookie Notice</a>
+                <a href="#" class="block hover:text-white mb-2">HIPAA Data Protection</a>
+                <a href="#" class="block hover:text-white">Accessibility Statement</a>
+            </div>
+            <!-- Column 4: Careers + Connect -->
+            <div>
+                <h4 class="text-white font-bold mb-4 text-lg">Join Our Team</h4>
+                <p class="mb-3">We are always looking for passionate dentists, hygienists, and assistants to join our growing family.</p>
+                <a href="#" class="inline-block px-4 py-2 bg-dental-600 text-white rounded-lg hover:bg-dental-500 font-medium mb-6">View Open Positions</a>
+                
+                <h4 class="text-white font-bold mb-3 text-lg">Connect With Us</h4>
+                <div class="flex gap-4 text-xl">
+                    <a href="#" class="hover:text-white transition"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-12 pt-6 border-t border-gray-800">
+            &copy; 2026 BrightSmile Dental. All rights reserved. Designed with patient care in mind.
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- BOOKING WIZARD MODAL -->
+    <!-- ========================================== -->
+    <div id="bookingModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+            <div class="bg-dental-600 text-white p-4 flex justify-between items-center rounded-t-2xl sticky top-0 z-10">
+                <h2 class="text-xl font-bold">Book Your Appointment</h2>
+                <button onclick="closeBooking()" class="text-2xl hover:text-gray-200">&times;</button>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="p-6 border-b bg-white">
+                <div class="flex justify-between items-center relative">
+                    <div class="absolute top-1/2 left-0 w-full h-1 bg-gray-200 -z-10"></div>
+                    <div id="progressBar" class="absolute top-1/2 left-0 h-1 bg-dental-600 -z-10 transition-all duration-500" style="width: 0%;"></div>
+                    <div class="step-indicator flex flex-col items-center" data-step="1">
+                        <div class="w-8 h-8 rounded-full bg-dental-600 text-white flex items-center justify-center font-bold text-sm">1</div>
+                        <span class="text-xs mt-1 font-medium hidden md:block">Service</span>
+                    </div>
+                    <div class="step-indicator flex flex-col items-center" data-step="2">
+                        <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center font-bold text-sm">2</div>
+                        <span class="text-xs mt-1 font-medium hidden md:block">Specialist</span>
+                    </div>
+                    <div class="step-indicator flex flex-col items-center" data-step="3">
+                        <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center font-bold text-sm">3</div>
+                        <span class="text-xs mt-1 font-medium hidden md:block">Date/Time</span>
+                    </div>
+                    <div class="step-indicator flex flex-col items-center" data-step="4">
+                        <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center font-bold text-sm">4</div>
+                        <span class="text-xs mt-1 font-medium hidden md:block">Details</span>
+                    </div>
+                    <div class="step-indicator flex flex-col items-center" data-step="5">
+                        <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center font-bold text-sm">5</div>
+                        <span class="text-xs mt-1 font-medium hidden md:block">Review</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6" id="wizardContent">
+                <!-- Step 1: Service -->
+                <div id="step1" class="step-content">
+                    <h3 class="text-xl font-bold mb-4">Step 1: Choose a Service</h3>
+                    <div class="grid md:grid-cols-2 gap-3 max-h-80 overflow-y-auto pr-2" id="serviceList">
+                        <!-- Generated by JS -->
+                    </div>
+                    <div class="mt-4 p-4 bg-green-50 rounded-lg border border-green-200 cursor-pointer hover:bg-green-100 transition" onclick="selectService('Not Sure / Free Consultation', 'FREE', 'General')">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h4 class="font-bold text-green-800">Not Sure? Free Consultation</h4>
+                                <p class="text-sm text-green-700">Let us help you figure out the best treatment plan.</p>
+                            </div>
+                            <span class="bg-green-200 text-green-800 text-xs px-2 py-1 rounded-full font-bold">FREE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Specialist -->
+                <div id="step2" class="step-content hidden">
+                    <h3 class="text-xl font-bold mb-4">Step 2: Choose Your Specialist</h3>
+                    <div class="mb-4">
+                        <button onclick="selectSpecialist('Any Available')" class="w-full p-3 border-2 border-dental-600 bg-dental-50 rounded-lg font-bold text-dental-800 hover:bg-dental-100 text-left flex justify-between items-center">
+                            <span><i class="fas fa-star text-yellow-500 mr-2"></i> Any Available Specialist (Earliest Slot)</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div id="specialistList" class="space-y-3 max-h-80 overflow-y-auto"></div>
+                </div>
+
+                <!-- Step 3: Date & Time -->
+                <div id="step3" class="step-content hidden">
+                    <h3 class="text-xl font-bold mb-4">Step 3: Choose Date & Time</h3>
+                    <div class="flex gap-2 mb-4 overflow-x-auto pb-2" id="dateSelector"></div>
+                    <div class="mb-4 flex gap-2">
+                        <button class="px-3 py-1 text-sm border rounded-full hover:bg-dental-50 bg-dental-50 border-dental-300">Morning</button>
+                        <button class="px-3 py-1 text-sm border rounded-full hover:bg-dental-50">Afternoon</button>
+                        <button class="px-3 py-1 text-sm border rounded-full hover:bg-dental-50">Evening</button>
+                    </div>
+                    <div class="grid grid-cols-3 md:grid-cols-4 gap-3" id="timeSlots"></div>
+                </div>
+
+                <!-- Step 4: Patient Details -->
+                <div id="step4" class="step-content hidden">
+                    <h3 class="text-xl font-bold mb-4">Step 4: Your Details</h3>
+                    <form id="patientForm" class="space-y-4">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-1">Full Name *</label>
+                                <input type="text" id="pName" required class="w-full border rounded-lg p-2 focus:ring-2 focus:ring-dental-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">Phone Number *</label>
+                                <input type="tel" id="pPhone" required class="w-full border rounded-lg p-2 focus:ring-2 focus:ring-dental-500 outline-none">
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-1">Email *</label>
+                                <input type="email" id="pEmail" required class="w-full border rounded-lg p-2 focus:ring-2 focus:ring-dental-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">WhatsApp (Optional)</label>
+                                <input type="tel" id="pWhatsapp" class="w-full border rounded-lg p-2 focus:ring-2 focus:ring-dental-500 outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Patient Type *</label>
+                            <select id="pType" class="w-full border rounded-lg p-2 focus:ring-2 focus:ring-dental-500 outline-none">
+                                <option value="New Patient">New Patient</option>
+                                <option value="Returning Patient">Returning Patient</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Insurance Provider (Optional)</label>
+                            <input type="text" id="pInsurance" class="w-full border rounded-lg p-2 focus:ring-2 focus:ring-dental-500 outline-none" placeholder="e.g., Delta Dental">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Additional Notes</label>
+                            <textarea id="pNotes" rows="2" class="w-full border rounded-lg p-2 focus:ring-2 focus:ring-dental-500 outline-none" placeholder="e.g., I have pain in my upper left tooth"></textarea>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <input type="checkbox" id="pConsent" required class="mt-1">
+                            <label for="pConsent" class="text-sm text-gray-600">I consent to the processing of my personal data for booking purposes in accordance with the <a href="#" class="text-dental-600 underline">Privacy Policy</a>. *</label>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 5: Review -->
+                <div id="step5" class="step-content hidden">
+                    <h3 class="text-xl font-bold mb-4">Step 5: Review & Confirm</h3>
+                    <div class="bg-gray-50 p-6 rounded-xl border space-y-3">
+                        <div class="flex justify-between border-b pb-2">
+                            <span class="text-gray-600">Service:</span>
+                            <span class="font-bold" id="reviewService">-</span>
+                        </div>
+                        <div class="flex justify-between border-b pb-2">
+                            <span class="text-gray-600">Specialist:</span>
+                            <span class="font-bold" id="reviewSpecialist">-</span>
+                        </div>
+                        <div class="flex justify-between border-b pb-2">
+                            <span class="text-gray-600">Date & Time:</span>
+                            <span class="font-bold" id="reviewDateTime">-</span>
+                        </div>
+                        <div class="flex justify-between border-b pb-2">
+                            <span class="text-gray-600">Patient:</span>
+                            <span class="font-bold" id="reviewPatient">-</span>
+                        </div>
+                        <div class="flex justify-between border-b pb-2">
+                            <span class="text-gray-600">Clinic Address:</span>
+                            <span class="font-bold text-right">123 Health Ave, Suite 100<br>Medical City, MC 12345</span>
+                        </div>
+                        <div class="flex justify-between pt-2">
+                            <span class="text-gray-600">Estimated Price:</span>
+                            <span class="font-bold text-xl text-dental-600" id="reviewPrice">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 6: Confirmation -->
+                <div id="step6" class="step-content hidden text-center py-8">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-check text-4xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Booking Confirmed!</h3>
+                    <p class="text-gray-600 mb-6">A confirmation email and SMS have been sent. Reminders will be sent 24h and 2h before your appointment.</p>
+                    <div class="flex flex-col md:flex-row gap-4 justify-center mb-6">
+                        <button class="px-6 py-3 bg-gray-100 rounded-lg hover:bg-gray-200 font-medium flex items-center justify-center gap-2">
+                            <i class="fab fa-google"></i> Add to Google Calendar
+                        </button>
+                        <button class="px-6 py-3 bg-gray-100 rounded-lg hover:bg-gray-200 font-medium flex items-center justify-center gap-2">
+                            <i class="fas fa-map-marker-alt"></i> Get Directions
+                        </button>
+                    </div>
+                    <p class="text-sm text-gray-500">Need to change plans? <a href="#" class="text-dental-600 underline">Reschedule or Cancel</a></p>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-6 border-t bg-gray-50 rounded-b-2xl flex justify-between sticky bottom-0" id="wizardFooter">
+                <button id="prevBtn" onclick="changeStep(-1)" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-100 hidden">Back</button>
+                <button id="nextBtn" onclick="changeStep(1)" class="px-6 py-2 bg-dental-600 text-white rounded-lg hover:bg-dental-700 ml-auto">Next Step</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ARTICLE READING MODAL -->
+    <!-- ========================================== -->
+    <div id="articleModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto">
+            <div class="bg-dental-600 text-white p-4 flex justify-between items-center rounded-t-2xl sticky top-0 z-10">
+                <h2 id="articleModalTitle" class="text-xl font-bold">Article Title</h2>
+                <button onclick="closeArticle()" class="text-2xl hover:text-gray-200">&times;</button>
+            </div>
+            <div class="p-6 md:p-8 text-gray-700 leading-relaxed" id="articleModalContent">
+                <!-- Content injected via JS -->
+            </div>
+            <div class="p-4 border-t bg-gray-50 rounded-b-2xl flex justify-end gap-3">
+                <button onclick="closeArticle(); openBooking();" class="px-6 py-2 bg-dental-600 text-white rounded-lg hover:bg-dental-700 font-medium">Book Appointment</button>
+                <button onclick="closeArticle()" class="px-6 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 font-medium">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- DATA MOCK ---
+        const services = [
+            { category: 'General', name: 'Checkup & Cleaning', duration: '30-60 min', price: '$99-$150', specialists: ['Dr. Smith', 'Dr. Johnson'] },
+            { category: 'General', name: 'Tooth-Colored Filling', duration: '45 min', price: '$150-$300', specialists: ['Dr. Smith', 'Dr. Johnson'] },
+            { category: 'Cosmetic', name: 'In-Office Whitening', duration: '60 min', price: '$299-$499', specialists: ['Dr. Lee'] },
+            { category: 'Cosmetic', name: 'Porcelain Veneer Consult', duration: '45 min', price: 'Free', specialists: ['Dr. Lee'] },
+            { category: 'Orthodontics', name: 'Braces / Aligners Consult', duration: '30 min', price: 'Free', specialists: ['Dr. Patel'] },
+            { category: 'Surgery', name: 'Dental Implant Consult', duration: '45 min', price: 'Free', specialists: ['Dr. Smith'] },
+            { category: 'Endodontics', name: 'Root Canal Therapy', duration: '60-90 min', price: '$800-$1200', specialists: ['Dr. Johnson'] },
+            { category: 'Pediatric', name: 'Child Checkup & Sealant', duration: '30 min', price: '$85-$130', specialists: ['Dr. Lee'] },
+            { category: 'Emergency', name: 'Toothache / Broken Tooth', duration: 'Same-day', price: 'Varies', specialists: ['Any Available'] }
+        ];
+
+        const specialists = [
+            { name: 'Dr. Sarah Smith', specialty: 'General & Implant Surgery', exp: '15 yrs', rating: 4.9, next: 'Today, 2:00 PM', photo: '👨‍⚕️' },
+            { name: 'Dr. Mark Johnson', specialty: 'Endodontics & General', exp: '10 yrs', rating: 4.8, next: 'Tomorrow, 9:00 AM', photo: '👩‍⚕️' },
+            { name: 'Dr. Emily Lee', specialty: 'Cosmetic & Pediatric', exp: '8 yrs', rating: 5.0, next: 'Today, 4:30 PM', photo: '👩‍⚕️' },
+            { name: 'Dr. Raj Patel', specialty: 'Orthodontics', exp: '12 yrs', rating: 4.9, next: 'Wed, 10:00 AM', photo: '👨‍⚕️' }
+        ];
+
+        const articles = {
+            1: {
+                title: "Professional vs. At-Home Whitening",
+                content: `<p class="mb-4">When it comes to brightening your smile, the market is flooded with at-home whitening kits, strips, and toothpaste. While these options might seem convenient and cost-effective, dentist-supervised professional whitening offers significant advantages in safety, speed, and longevity.</p>
+                          <h4 class="font-bold text-lg mt-6 mb-2 text-dental-800">1. Safety First</h4>
+                          <p class="mb-4">Over-the-counter products often use generic trays that don't fit your teeth perfectly, leading to gel leakage and gum irritation. Professional treatments use custom-fitted trays or in-office protective barriers to ensure the whitening agent only touches your enamel.</p>
+                          <h4 class="font-bold text-lg mt-6 mb-2 text-dental-800">2. Faster, More Dramatic Results</h4>
+                          <p class="mb-4">In-office whitening uses higher-concentration, professional-grade hydrogen peroxide or carbamide peroxide, activated by specialized LED lights. You can achieve up to 8 shades lighter in a single 60-minute visit, whereas store-bought kits can take weeks to show subtle changes.</p>
+                          <h4 class="font-bold text-lg mt-6 mb-2 text-dental-800">3. Longer-Lasting Effects</h4>
+                          <p class="mb-4">Because professional whitening penetrates deeper into the enamel to break down stubborn, deep-set stains (from coffee, wine, or aging), the results are more stable. Combined with a take-home maintenance kit provided by your dentist, your bright smile can last over a year.</p>
+                          <div class="mt-6 font-semibold text-dental-700 bg-dental-50 p-4 rounded-lg border border-dental-100">Ready to brighten your smile safely? <button onclick="closeArticle(); openBooking();" class="text-dental-600 underline font-bold">Book a whitening consultation today.</button></div>`
+            },
+            2: {
+                title: "When Should My Child See an Orthodontist?",
+                content: `<p class="mb-4">Parents often wonder if they should wait until all their child's baby teeth have fallen out before seeking orthodontic advice. However, the American Association of Orthodontists (AAO) recommends that children have their first orthodontic checkup by <strong>age 7</strong>.</p>
+                          <h4 class="font-bold text-lg mt-6 mb-2 text-dental-800">Why Age 7?</h4>
+                          <p class="mb-4">By age 7, a child typically has a mix of baby teeth and permanent teeth. This allows the orthodontist to evaluate the relationship between the jaw and the incoming teeth, identifying potential issues early before they become more complex and costly to treat.</p>
+                          <h4 class="font-bold text-lg mt-6 mb-2 text-dental-800">What We Look For:</h4>
+                          <ul class="list-disc pl-5 mb-4 space-y-2">
+                            <li>Crowding or spacing issues</li>
+                            <li>Crossbites, overbites, or underbites</li>
+                            <li>Harmful oral habits (e.g., prolonged thumb sucking)</li>
+                            <li>Jaw growth discrepancies</li>
+                          </ul>
+                          <h4 class="font-bold text-lg mt-6 mb-2 text-dental-800">Early Interceptive Treatment</h4>
+                          <p class="mb-4">If an issue is detected, "Phase 1" treatment might be recommended. This doesn't always mean full braces! It could involve a simple palatal expander or a space maintainer to guide proper jaw growth and make future comprehensive treatment (Phase 2) shorter and less invasive.</p>
+                          <div class="mt-6 font-semibold text-dental-700 bg-dental-50 p-4 rounded-lg border border-dental-100">Is your child due for a checkup? <button onclick="closeArticle(); openBooking();" class="text-dental-600 underline font-bold">Schedule a free orthodontic evaluation.</button></div>`
+            },
+            3: {
+                title: "5 Tips for Kids' Dental Care",
+                content: `<p class="mb-4">Establishing good oral hygiene habits early in life sets the foundation for a lifetime of healthy smiles. Here are five expert-approved tips to make dental care fun and effective for your little ones.</p>
+                          <h4 class="font-bold text-lg mt-6 mb-2 text-dental-800">1. Start Early</h4>
+                          <p class="mb-4">Wipe your baby's gums with a soft, damp cloth after feedings. Once the first tooth appears, use a tiny smear of fluoride toothpaste on a baby toothbrush.</p>
+                          <h4 class="font-bold text-lg mt-6 mb-2 text-dental-800">2. Make Brushing a Game</h4>
+                          <p class="mb-4">Use a timer, play their favorite 2-minute song, or let them brush their favorite stuffed animal's teeth first. Turning it into a fun routine reduces resistance.</p>
+                          <h4 class="font-bold text-lg mt-6 mb-2 text-dental-800">3. Limit Sugary Snacks and Drinks</h4>
+                          <p class="mb-4">Frequent snacking on sugary or sticky foods keeps acid levels high in the mouth, increasing cavity risk. Opt for water, cheese, or fresh fruits as snacks.</p>
+                          <h4 class="font-bold text-lg mt-6 mb-2 text-dental-800">4. Lead by Example</h4>
+                          <p class="mb-4">Children mimic what they see. Brush and floss together as a family so they see that oral hygiene is a normal, important part of everyone's day.</p>
+                          <h4 class="font-bold text-lg mt-6 mb-2 text-dental-800">5. Schedule Regular, Positive Visits</h4>
+                          <p class="mb-4">Bring your child to the dentist by their first birthday or within 6 months of their first tooth erupting. Keep the language positive—avoid words like "shot" or "hurt." Our pediatric team is specially trained to make visits fun and stress-free!</p>
+                          <div class="mt-6 font-semibold text-dental-700 bg-dental-50 p-4 rounded-lg border border-dental-100">Ready to give your child a positive dental experience? <button onclick="closeArticle(); openBooking();" class="text-dental-600 underline font-bold">Book their first checkup today.</button></div>`
+            }
+        };
+
+        // --- STATE ---
+        let currentStep = 1;
+        let bookingData = { service: null, price: null, specialist: null, date: null, time: null, patient: {} };
+
+        // --- INITIALIZATION ---
+        function init() {
+            renderServices();
+            generateDates();
+        }
+
+        // --- ACCORDION LOGIC ---
+        function toggleSpecialist(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                // Close others (optional, but cleaner)
+                document.querySelectorAll('.accordion-content').forEach(el => el.classList.remove('open'));
+                document.querySelectorAll('.fa-chevron-down').forEach(el => el.style.transform = 'rotate(0deg)');
+                
+                content.classList.add('open');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // --- RENDER FUNCTIONS ---
+        function renderServices() {
+            const container = document.getElementById('serviceList');
+            container.innerHTML = services.map((s) => `
+                <div class="p-4 border rounded-lg hover:border-dental-500 hover:bg-dental-50 cursor-pointer transition" onclick="selectService('${s.name}', '${s.price}', '${s.category}')">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-xs font-bold text-dental-600 uppercase tracking-wide">${s.category}</span>
+                            <h4 class="font-bold text-gray-800">${s.name}</h4>
+                            <p class="text-sm text-gray-500"><i class="far fa-clock mr-1"></i> ${s.duration}</p>
+                        </div>
+                        <span class="font-bold text-dental-800 whitespace-nowrap ml-2">${s.price}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderSpecialists(category) {
+            const container = document.getElementById('specialistList');
+            const filtered = category === 'Emergency' || category === 'Any' ? specialists : specialists.filter(s => s.specialty.toLowerCase().includes(category.toLowerCase()) || s.name.includes('Smith')); 
+            
+            container.innerHTML = filtered.map(s => `
+                <div class="p-4 border rounded-lg hover:border-dental-500 cursor-pointer transition flex items-center gap-4" onclick="selectSpecialist('${s.name}')">
+                    <div class="text-3xl">${s.photo}</div>
+                    <div class="flex-1">
+                        <h4 class="font-bold text-gray-800">${s.name}</h4>
+                        <p class="text-sm text-gray-600">${s.specialty} • ${s.exp}</p>
+                        <div class="flex items-center gap-2 mt-1">
+                            <span class="text-yellow-500 text-sm"><i class="fas fa-star"></i> ${s.rating}</span>
+                            <span class="text-xs text-green-600 font-medium">Next: ${s.next}</span>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400"></i>
+                </div>
+            `).join('');
+        }
+
+        function generateDates() {
+            const container = document.getElementById('dateSelector');
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            const today = new Date();
+            let html = '';
+            for(let i=0; i<7; i++) {
+                const d = new Date(today);
+                d.setDate(today.getDate() + i);
+                const isToday = i === 0;
+                html += `
+                    <button onclick="selectDate(this, '${d.toDateString()}')" class="flex-shrink-0 w-16 h-20 rounded-xl border flex flex-col items-center justify-center gap-1 hover:border-dental-500 hover:bg-dental-50 transition ${isToday ? 'border-dental-600 bg-dental-50' : 'border-gray-200'}">
+                        <span class="text-xs text-gray-500 uppercase">${days[d.getDay()]}</span>
+                        <span class="text-xl font-bold text-gray-800">${d.getDate()}</span>
+                    </button>
+                `;
+            }
+            container.innerHTML = html;
+            generateTimeSlots();
+        }
+
+        function generateTimeSlots() {
+            const container = document.getElementById('timeSlots');
+            const times = ['09:00 AM', '09:30 AM', '10:00 AM', '11:30 AM', '02:00 PM', '02:30 PM', '04:00 PM'];
+            container.innerHTML = times.map(t => `
+                <button onclick="selectTime(this, '${t}')" class="p-3 border rounded-lg hover:border-dental-500 hover:bg-dental-50 font-medium text-sm transition ${t === '10:00 AM' ? 'bg-gray-100 text-gray-400 cursor-not-allowed border-gray-200' : ''}" ${t === '10:00 AM' ? 'disabled' : ''}>
+                    ${t}
+                </button>
+            `).join('');
+        }
+
+        // --- SELECTION HANDLERS ---
+        function selectService(name, price, category) {
+            bookingData.service = name;
+            bookingData.price = price;
+            renderSpecialists(category);
+            changeStep(1);
+        }
+
+        function selectSpecialist(name) {
+            bookingData.specialist = name;
+            changeStep(1);
+        }
+
+        function selectDate(btn, date) {
+            document.querySelectorAll('#dateSelector button').forEach(b => { b.classList.remove('border-dental-600', 'bg-dental-50'); b.classList.add('border-gray-200'); });
+            btn.classList.remove('border-gray-200');
+            btn.classList.add('border-dental-600', 'bg-dental-50');
+            bookingData.date = date;
+        }
+
+        function selectTime(btn, time) {
+            document.querySelectorAll('#timeSlots button').forEach(b => { if(!b.disabled) { b.classList.remove('bg-dental-600', 'text-white', 'border-dental-600'); b.classList.add('border-gray-200'); }});
+            btn.classList.remove('border-gray-200');
+            btn.classList.add('bg-dental-600', 'text-white', 'border-dental-600');
+            bookingData.time = time;
+            setTimeout(() => changeStep(1), 300);
+        }
+
+        // --- WIZARD NAVIGATION ---
+        function changeStep(direction) {
+            if (direction === 1 && !validateStep(currentStep)) return;
+
+            document.getElementById(`step${currentStep}`).classList.add('hidden');
+            currentStep += direction;
+            document.getElementById(`step${currentStep}`).classList.remove('hidden');
+
+            const progress = ((currentStep - 1) / 5) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            
+            document.querySelectorAll('.step-indicator div:first-child').forEach((el, idx) => {
+                const stepNum = idx + 1;
+                el.className = 'w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm transition ';
+                if (stepNum < currentStep) el.classList.add('bg-dental-800', 'text-white');
+                else if (stepNum === currentStep) el.classList.add('bg-dental-600', 'text-white');
+                else el.classList.add('bg-gray-200', 'text-gray-500');
+            });
+
+            document.getElementById('prevBtn').classList.toggle('hidden', currentStep === 1 || currentStep === 6);
+            document.getElementById('nextBtn').classList.toggle('hidden', currentStep === 6);
+            document.getElementById('nextBtn').innerText = currentStep === 5 ? 'Confirm Booking' : 'Next Step';
+
+            if (currentStep === 5) {
+                document.getElementById('reviewService').innerText = bookingData.service;
+                document.getElementById('reviewSpecialist').innerText = bookingData.specialist;
+                document.getElementById('reviewDateTime').innerText = `${bookingData.date} at ${bookingData.time}`;
+                document.getElementById('reviewPatient').innerText = document.getElementById('pName').value + ' (' + document.getElementById('pType').value + ')';
+                document.getElementById('reviewPrice').innerText = bookingData.price;
+            }
+
+            if (direction === 1 && currentStep === 5) {
+                document.getElementById('nextBtn').innerText = 'Processing...';
+                document.getElementById('nextBtn').disabled = true;
+                setTimeout(() => {
+                    changeStep(1);
+                    document.getElementById('nextBtn').innerText = 'Next Step';
+                    document.getElementById('nextBtn').disabled = false;
+                }, 1500);
+            }
+        }
+
+        function validateStep(step) {
+            if (step === 1 && !bookingData.service) { alert('Please select a service.'); return false; }
+            if (step === 2 && !bookingData.specialist) { alert('Please select a specialist.'); return false; }
+            if (step === 3 && (!bookingData.date || !bookingData.time)) { alert('Please select a date and time.'); return false; }
+            if (step === 4) {
+                const form = document.getElementById('patientForm');
+                if (!form.checkValidity()) {
+                    form.reportValidity();
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // --- MODAL CONTROLS ---
+        function openBooking() {
+            document.getElementById('bookingModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBooking() {
+            document.getElementById('bookingModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            currentStep = 1;
+            bookingData = { service: null, price: null, specialist: null, date: null, time: null, patient: {} };
+            document.querySelectorAll('.step-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('step1').classList.remove('hidden');
+            document.getElementById('progressBar').style.width = '0%';
+            document.getElementById('patientForm').reset();
+        }
+
+        function openArticle(id) {
+            const article = articles[id];
+            if (!article) return;
+            document.getElementById('articleModalTitle').innerText = article.title;
+            document.getElementById('articleModalContent').innerHTML = article.content;
+            document.getElementById('articleModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeArticle() {
+            document.getElementById('articleModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // --- ACCESSIBILITY ---
+        function toggleFontSize() {
+            document.getElementById('mainBody').classList.toggle('text-lg');
+        }
+
+        function toggleContrast() {
+            document.body.classList.toggle('high-contrast');
+        }
+
+        init();
+    </script>
+</body>
+</html>
