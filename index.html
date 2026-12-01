@@ -36,13 +36,23 @@
     <div class="bg-gray-900 text-white text-xs py-1 px-4 flex justify-between items-center">
         <div class="flex gap-4">
             <span><i class="fas fa-wheelchair"></i> Wheelchair Accessible</span>
-            <span><i class="fas fa-language"></i> EN | ES | FR</span>
+            <span class="flex items-center gap-2"><i class="fas fa-language"></i>
+                <label for="languageSelect" class="sr-only">Language</label>
+                <select id="languageSelect" aria-label="Language" onchange="changeLanguage(this.value)" class="bg-gray-900 text-white border border-gray-600 rounded px-2 py-1">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="hy">Հայերեն</option>
+                </select>
+            </span>
         </div>
         <div class="flex gap-2">
             <button onclick="toggleFontSize()" class="hover:text-dental-500 px-2 font-bold">A+</button>
             <button onclick="toggleContrast()" class="hover:text-dental-500 px-2 font-bold">High Contrast</button>
         </div>
     </div>
+
+    <div id="google_translate_element" class="hidden" aria-hidden="true"></div>
 
     <!-- Emergency Banner -->
     <div class="bg-emergency text-white text-center py-2 px-4 font-bold animate-pulse">
@@ -955,6 +965,35 @@
             document.body.style.overflow = 'auto';
         }
 
+        // --- LANGUAGE SWITCHER ---
+        function googleTranslateReady() {
+            if (window.google && google.translate && google.translate.TranslateElement) {
+                new google.translate.TranslateElement({
+                    pageLanguage: 'en',
+                    includedLanguages: 'en,es,fr,hy',
+                    autoDisplay: false
+                }, 'google_translate_element');
+            }
+        }
+
+        function changeLanguage(language) {
+            const applyLanguage = () => {
+                const combo = document.querySelector('.goog-te-combo');
+                if (!combo) return false;
+                combo.value = language;
+                combo.dispatchEvent(new Event('change', { bubbles: true }));
+                return true;
+            };
+            if (applyLanguage()) return;
+            googleTranslateReady();
+            let attempts = 0;
+            const retry = () => {
+                if (applyLanguage() || ++attempts >= 20) return;
+                setTimeout(retry, 250);
+            };
+            retry();
+        }
+
         // --- ACCESSIBILITY ---
         function toggleFontSize() {
             document.getElementById('mainBody').classList.toggle('text-lg');
@@ -966,5 +1005,6 @@
 
         init();
     </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateReady"></script>
 </body>
 </html>
